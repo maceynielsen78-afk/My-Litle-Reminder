@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4d9e9">
+<meta name="description" content="My Litle Reminder — a little happy place for reminders, journaling and positive thoughts.">
+<title>My Litle Reminder ♡</title>
+<style>
+:root{--accent:#c58eae;--bg:#fff8fc;--ink:#654d60;--muted:#a18b9c;--line:#f0e2eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;background:var(--bg);padding-bottom:78px}
+header{background:linear-gradient(135deg,#f4d9e9,#e9def8);padding:25px 20px 22px}
+.brand{font:italic 27px Georgia,serif;color:#885c7d}.tag{font-size:10px;letter-spacing:2px;color:#98788f;margin-top:5px}
+.greeting{font:23px Georgia,serif;margin-top:23px}.date,.muted{font-size:12px;color:var(--muted)}
+.hero-note{margin-top:17px;background:#ffffffaa;border-radius:14px;padding:13px;font-size:13px}
+.stats{display:flex;gap:8px;padding:14px}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px}.stat{flex:1;text-align:center}.stat strong{display:block;margin:3px}
+main{padding:5px 18px 20px}.page{display:none;gap:14px}.page.active{display:grid}.heading{font:25px Georgia,serif}
+.card p{line-height:1.65}.primary{background:var(--accent);color:white;border:0;border-radius:13px;padding:13px 15px;font-weight:650;font-size:13px;width:100%}
+input,textarea{width:100%;border:1px solid #ecdce7;border-radius:12px;padding:12px;background:#fffafd;color:var(--ink);font:14px system-ui;outline:none}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{width:auto}
+.task{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #f5edf2;font-size:13px}.task:last-child{border:0}
+.tick{border:1px solid #d9b2c8;border-radius:7px;width:23px;height:23px;background:white;color:white;flex-shrink:0}.done .tick{background:var(--accent)}.done .tasklabel{text-decoration:line-through;color:#b5a5b1}
+.progress{height:7px;background:#f3e9ef;border-radius:10px;overflow:hidden;margin:13px 0}.progress div{height:100%;background:var(--accent);width:0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;background:#fff;border-top:1px solid var(--line);padding:7px 5px max(7px,env(safe-area-inset-bottom));z-index:5}
+.nav{flex:1;border:0;background:transparent;padding:9px 2px;border-radius:12px;color:#987f92;font-size:10px;display:grid;justify-items:center;gap:4px}.nav span{font-size:20px}.nav.active{background:#f7e6f0;color:#a75f89}
+.bubble{background:#f8edf5;border-radius:14px;padding:20px;text-align:center;line-height:1.7}
+.swatches{display:flex;gap:13px}.swatches button{width:37px;height:37px;border:0;border-radius:50%}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header><div class="brand">My Litle Reminder ♡</div><div class="tag">YOUR LITTLE HAPPY PLACE</div><div class="greeting">Hello, <span id="greeting">Lovely</span>! 🌷</div><div class="date" id="date"></div><div class="hero-note">✨ A little reminder: you are doing better than you think.</div></header>
+<div class="stats"><div class="stat">♡<strong id="total">3</strong><span class="muted">Reminders</span></div><div class="stat">⭐<strong id="completed">0</strong><span class="muted">Completed</span></div><div class="stat">🌸<strong id="percent">0%</strong><span class="muted">Progress</span></div></div>
+<main>
+<section class="page active" id="home"><div class="heading">Your day ♡</div><div class="card"><b>Today's little checklist ✨</b><div class="progress"><div id="bar"></div></div><div id="preview"></div><button class="primary" style="margin-top:12px" data-go="tasks">See all reminders →</button></div><div class="card"><div style="font-size:25px">🌷 🧸 ☁️</div><b style="font-family:Georgia,serif">Be kind to yourself</b><p class="muted">You deserve good things, little breaks, and happy moments.</p></div></section>
+<section class="page" id="tasks"><div class="heading">My reminders ✎</div><div class="muted">Keep track of all your little things.</div><form class="row" id="task-form"><input id="new-task" maxlength="90" placeholder="Add a reminder..." required><button class="primary">Add +</button></form><div class="card"><div id="task-list"></div><div class="muted" id="empty" style="text-align:center;padding:15px">Your list is waiting ♡</div></div><button class="primary" id="clear">Clear completed</button></section>
+<section class="page" id="journal"><div class="heading">My little journal ☁</div><div class="card"><b>Dear diary... ♡</b><textarea id="note" rows="9" style="margin-top:12px" placeholder="Today I am feeling...&#10;&#10;Something I am grateful for..."></textarea><button class="primary" id="save-note" style="margin-top:12px">Save my entry ♡</button><div class="muted" id="note-status" style="margin-top:8px"></div></div></section>
+<section class="page" id="love"><div class="heading">A little love ♡</div><div class="bubble"><div style="font-size:30px">🌷</div><div id="quote" style="font:21px/1.6 Georgia,serif;margin:16px 0">You are allowed to grow at your own pace.</div><div class="muted">A reminder for you</div></div><button class="primary" id="next-quote">Another reminder ✨</button><button class="primary" id="share-quote">Share this reminder ↗</button></section>
+<section class="page" id="profile"><div class="heading">My profile 👤</div><div class="card"><label class="muted" for="name">What should we call you?</label><input id="name" maxlength="35" placeholder="Enter your name..." style="margin:10px 0"><button class="primary" id="save-name">Save my name ♡</button><div class="muted" id="name-status" style="margin-top:9px"></div></div><div class="card"><b>Choose your theme 🎀</b><p class="muted">Pick your favorite accent color.</p><div class="swatches"><button data-color="#c58eae" style="background:#c58eae" aria-label="Pink"></button><button data-color="#aa9aca" style="background:#aa9aca" aria-label="Lavender"></button><button data-color="#91b9a6" style="background:#91b9a6" aria-label="Sage"></button><button data-color="#e0a878" style="background:#e0a878" aria-label="Peach"></button></div></div></section>
+<section class="page" id="share"><div class="heading">Share the love ♡</div><div class="bubble"><div style="font-size:36px">💌</div><div style="font:21px Georgia,serif;margin:12px 0">Spread a little kindness</div><p class="muted">Send My Litle Reminder to someone special.</p><button class="primary" id="share-app">♡ Share My Litle Reminder</button></div><div class="card"><b>Share an affirmation 🌷</b><p class="muted">“You deserve kindness, especially from yourself.”</p><button class="primary" id="share-message">Share a positive message</button></div><div class="muted" id="share-status">Sharing opens your device's sharing menu when supported.</div></section>
+</main>
+<nav><button class="nav active" data-page="home"><span>⌂</span>Home</button><button class="nav" data-page="tasks"><span>♡</span>Reminders</button><button class="nav" data-page="journal"><span>📔</span>Journal</button><button class="nav" data-page="love"><span>✿</span>Love</button><button class="nav" data-page="profile"><span>👤</span>Profile</button><button class="nav" data-page="share"><span>↗</span>Share</button></nav>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='mlr-public-app-v1';
+let state={name:'Lovely',tasks:[{id:1,name:'Drink some water 💧',done:false},{id:2,name:'Take a little break 🌷',done:false},{id:3,name:'Do something I love ♡',done:false}],note:'',color:'#c58eae'};
+try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old)state={...state,...old}}catch(e){}
+let next=Math.max(0,...state.tasks.map(t=>t.id))+1;
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let done=state.tasks.filter(t=>t.done).length,p=state.tasks.length?Math.round(done/state.tasks.length*100):0;$('greeting').textContent=state.name;$('name').value=state.name;$('total').textContent=state.tasks.length;$('completed').textContent=done;$('percent').textContent=p+'%';$('bar').style.width=p+'%';let html=state.tasks.map(t=>`<div class="task ${t.done?'done':''}"><button class="tick" data-toggle="${t.id}">${t.done?'✓':''}</button><span class="tasklabel" style="flex:1">${escapeHTML(t.name)}</span><button data-delete="${t.id}" aria-label="Delete reminder" style="border:0;background:none;color:#b89aab">×</button></div>`).join('');$('preview').innerHTML=html||'<div class="muted">All clear ♡</div>';$('task-list').innerHTML=html;$('empty').style.display=state.tasks.length?'none':'block';$('note').value=state.note;document.documentElement.style.setProperty('--accent',state.color)}
+function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page))}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page||b.dataset.go)));
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+$('task-form').addEventListener('submit',e=>{e.preventDefault();let n=$('new-task').value.trim();if(n){state.tasks.push({id:next++,name:n,done:false});$('new-task').value='';persist();render()}});
+document.addEventListener('click',e=>{let t=e.target.closest('[data-toggle]'),d=e.target.closest('[data-delete]');if(t){let x=state.tasks.find(a=>a.id===+t.dataset.toggle);if(x)x.done=!x.done;persist();render()}if(d){state.tasks=state.tasks.filter(a=>a.id!==+d.dataset.delete);persist();render()}});
+$('clear').onclick=()=>{state.tasks=state.tasks.filter(t=>!t.done);persist();render()};
+$('save-name').onclick=()=>{let n=$('name').value.trim();if(!n){$('name-status').textContent='Please enter a name first ♡';return}state.name=n;persist();render();$('name-status').textContent='Your name is saved! Welcome, '+n+' ♡'};
+$('save-note').onclick=()=>{state.note=$('note').value;persist();$('note-status').textContent='Your journal entry is saved on this device ♡'};
+const quotes=['You are allowed to grow at your own pace.','Small steps still count. ♡','You deserve kindness, especially from yourself.','You are more than your to-do list.','Your future is full of possibilities. ✨'];let qi=0;
+$('next-quote').onclick=()=>{$('quote').textContent=quotes[qi=(qi+1)%quotes.length]};
+async function share(data){try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText((data.text||'')+(data.url?'\n'+data.url:''));$('share-status').textContent='Copied to clipboard! Paste it into a message ♡'}else $('share-status').textContent='Please open this site in Safari to use sharing.'}catch(e){if(e.name!=='AbortError')$('share-status').textContent='Sharing was unavailable. Please try again.'}}
+$('share-app').onclick=()=>share({title:'My Litle Reminder ♡',text:'A little happy place for reminders, journaling and positive thoughts. Visit My Litle Reminder 🌷',url:location.href});
+$('share-quote').onclick=$('share-message').onclick=()=>share({title:'A little reminder ♡',text:'You deserve kindness, especially from yourself. 🌷'});
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{state.color=b.dataset.color;persist();render()});
+render();
+})();
+</script>
+</body></html>
